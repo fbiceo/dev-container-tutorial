@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Dev Container 教學範例 — 在容器中進行全端開發的實戰演練" />
+  <title>Dev Container 教學 — 書籤管理</title>
+  <link rel="stylesheet" href="./style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <div class="app">
+    <!-- ====== 頂部導航 ====== -->
+    <header class="header">
+      <div class="header__logo">
+        <span class="header__icon">🐳</span>
+        <h1 class="header__title">Dev Container 教學</h1>
+      </div>
+      <p class="header__subtitle">在容器化環境中的全端範例應用</p>
+    </header>
+
+    <!-- ====== 環境資訊面板 ====== -->
+    <section class="env-panel" id="env-panel">
+      <h2 class="section-title">
+        <span class="section-icon">⚙️</span>
+        容器環境資訊
+      </h2>
+      <div class="env-grid" id="env-grid">
+        <div class="env-card loading">
+          <span class="env-card__label">載入中...</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====== 健康檢查 ====== -->
+    <section class="health-panel" id="health-panel">
+      <h2 class="section-title">
+        <span class="section-icon">💓</span>
+        服務健康狀態
+      </h2>
+      <div class="health-grid" id="health-grid">
+        <div class="health-card loading">
+          <span>檢查中...</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====== 書籤管理 ====== -->
+    <section class="bookmarks-panel">
+      <h2 class="section-title">
+        <span class="section-icon">📑</span>
+        書籤管理
+        <span class="bookmark-count" id="bookmark-count">0</span>
+      </h2>
+
+      <!-- 新增書籤表單 -->
+      <form class="bookmark-form" id="bookmark-form">
+        <div class="form-row">
+          <input
+            type="text"
+            id="input-title"
+            class="form-input"
+            placeholder="書籤標題"
+            required
+          />
+          <input
+            type="url"
+            id="input-url"
+            class="form-input"
+            placeholder="https://example.com"
+            required
+          />
+        </div>
+        <div class="form-row">
+          <input
+            type="text"
+            id="input-desc"
+            class="form-input form-input--wide"
+            placeholder="描述（選填）"
+          />
+          <button type="submit" class="btn btn--primary" id="btn-add">
+            <span>＋ 新增</span>
+          </button>
+        </div>
+      </form>
+
+      <!-- 書籤列表 -->
+      <div class="bookmark-list" id="bookmark-list">
+        <div class="loading-placeholder">
+          <div class="spinner"></div>
+          <p>載入書籤中...</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====== 頁尾 ====== -->
+    <footer class="footer">
+      <p>🐳 此應用運行在 Dev Container 中 — 不同機器、相同環境</p>
+      <p class="footer__tech">Node.js + Express + Vite + PostgreSQL</p>
+    </footer>
+  </div>
+
+  <script type="module" src="./main.js"></script>
+</body>
+</html>

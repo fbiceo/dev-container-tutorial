@@ -1,0 +1,25 @@
+# 依賴套件
+node_modules/
+
+# 環境變數（不要提交到 Git）
+.env
+
+# 建置輸出
+dist/
+
+# 系統檔案
+.DS_Store
+Thumbs.db
+
+# 編輯器
+.vscode/*
+!.vscode/extensions.json
+*.swp
+*.swo
+
+# 日誌
+*.log
+npm-debug.log*
+
+# Docker 資料卷（本機開發用）
+postgres_data/

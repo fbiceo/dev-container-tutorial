@@ -1,0 +1,100 @@
+{
+    // Dev Container 配置檔
+    // 這個檔案告訴 VS Code 如何建立和連接開發容器
+    "name": "Dev Container 教學環境",
+    // 使用 Docker Compose 來管理多個服務
+    "dockerComposeFile": "../docker-compose.yml",
+    // 指定開發用的主要服務（對應 docker-compose.yml 中的 service 名稱）
+    "service": "app",
+    // 容器內的工作目錄
+    "workspaceFolder": "/workspace",
+    // ============================================================
+    // VS Code 客製化設定
+    // ============================================================
+    "customizations": {
+        "vscode": {
+            // 自動安裝的擴充套件（團隊成員都會有相同的工具）
+            "extensions": [
+                // 程式碼品質
+                "dbaeumer.vscode-eslint",
+                "esbenp.prettier-vscode",
+                // Git 工具
+                "eamodio.gitlens",
+                "mhutchie.git-graph",
+                // Docker / 容器相關
+                "ms-azuretools.vscode-docker",
+                // 資料庫工具
+                "cweijan.vscode-database-client2",
+                // 開發效率
+                "christian-kohler.path-intellisense",
+                "formulahendry.auto-rename-tag",
+                "bradlc.vscode-tailwindcss",
+                // 除錯
+                "ms-vscode.js-debug"
+            ],
+            // VS Code 編輯器設定
+            "settings": {
+                "editor.formatOnSave": true,
+                "editor.defaultFormatter": "esbenp.prettier-vscode",
+                "editor.tabSize": 2,
+                "editor.codeActionsOnSave": {
+                    "source.fixAll.eslint": "explicit"
+                },
+                "terminal.integrated.defaultProfile.linux": "bash",
+                "files.eol": "\n"
+            }
+        }
+    },
+    // ============================================================
+    // Port 轉發設定
+    // ============================================================
+    "forwardPorts": [
+        5173, // Vite 前端開發伺服器
+        3000, // Express 後端 API
+        5432, // PostgreSQL 資料庫
+        8080 // Adminer 資料庫管理 UI
+    ],
+    // Port 標籤（在 VS Code 的 Ports 面板中顯示）
+    "portsAttributes": {
+        "5173": {
+            "label": "前端 (Vite)",
+            "onAutoForward": "openBrowser"
+        },
+        "3000": {
+            "label": "後端 API (Express)",
+            "onAutoForward": "notify"
+        },
+        "5432": {
+            "label": "PostgreSQL",
+            "onAutoForward": "silent"
+        },
+        "8080": {
+            "label": "Adminer (DB 管理)",
+            "onAutoForward": "notify"
+        }
+    },
+    // ============================================================
+    // 生命週期指令
+    // ============================================================
+    // 容器建立後執行（只在第一次建立時執行）
+    "postCreateCommand": "npm install && echo '✅ 依賴安裝完成！'",
+    // 每次容器啟動後執行
+    "postStartCommand": "echo '🚀 Dev Container 已啟動！執行 npm run dev 開始開發'",
+    // ============================================================
+    // 其他設定
+    // ============================================================
+    // 容器使用者（避免使用 root）
+    "remoteUser": "node",
+    // 容器內的功能擴展（Dev Container Features）
+    "features": {
+        // Git 工具
+        "ghcr.io/devcontainers/features/git:1": {
+            "version": "latest",
+            "ppa": false
+        },
+        // GitHub CLI
+        "ghcr.io/devcontainers/features/github-cli:1": {},
+        // Docker-in-Docker（可在容器內使用 Docker 指令）
+        "ghcr.io/devcontainers/features/docker-in-docker:2": {}
+    }
+}
